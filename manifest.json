@@ -1,0 +1,11 @@
+{
+  "name": "Gestión de Gastos e Ingresos",
+  "short_name": "Mis Finanzas",
+  "description": "Control personal de ingresos, gastos, cuentas y ahorros.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6f4",
+  "theme_color": "#123c35"
+}

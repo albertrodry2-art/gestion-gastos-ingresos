@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="Control personal de ingresos, gastos, cuentas y ahorros.">
+  <title>Gestión de Gastos e Ingresos</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div><p class="eyebrow">FINANZAS PERSONALES</p><h1>Mis Finanzas</h1><p>Gestión de Gastos e Ingresos</p></div><span class="offline" id="connectionState">● Local</span></header>
+<main class="container">
+  <section class="hero card"><div><p class="muted-light">Patrimonio registrado · convertido a C$</p><h2 id="netWorth">C$ 0.00</h2><p class="muted-light">Ingresos y gastos netos del historial</p></div><div class="hero-icon">▥</div></section>
+  <section class="stats"><article class="card stat"><span>Ingresos</span><strong class="positive" id="incomeTotal">C$ 0.00</strong></article><article class="card stat"><span>Gastos</span><strong class="negative" id="expenseTotal">C$ 0.00</strong></article></section>
+  <nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="dashboard">Resumen</button><button class="tab" data-tab="movement">Movimiento</button><button class="tab" data-tab="accounts">Cuentas</button><button class="tab" data-tab="settings">Configuración</button></nav>
+  <section id="dashboard" class="view active"><div class="section-head"><h2>Mis cuentas</h2><button class="text-button" data-go="accounts">Administrar</button></div><div id="accountCards" class="account-grid"></div><div class="section-head"><h2>Movimientos recientes</h2></div><div class="card list-card" id="recentList"><p class="empty">Todavía no hay movimientos. Registra el primero.</p></div></section>
+  <section id="movement" class="view"><div class="card form-card"><h2>Registrar movimiento</h2><form id="movementForm"><label>Tipo<select id="movementType"><option value="Ingreso">Ingreso</option><option value="Gasto">Gasto</option></select></label><label>Descripción<input id="description" required maxlength="100" placeholder="Ej. Salario, supermercado"></label><div class="two"><label>Monto<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Moneda<select id="currency" disabled><option value="NIO">Córdobas (NIO)</option><option value="USD">Dólares (USD)</option></select></label></div><label>Cuenta<select id="movementAccount" required></select></label><label>Categoría<input id="category" maxlength="60" placeholder="Ej. Alimentación"></label><label>Fecha<input id="movementDate" type="date" required></label><label>Notas<textarea id="notes" rows="2" placeholder="Opcional"></textarea></label><button class="primary" type="submit">Guardar movimiento</button><p class="form-message" id="movementMessage" role="status"></p></form></div></section>
+  <section id="accounts" class="view"><div class="card form-card"><h2>Agregar cuenta</h2><form id="accountForm"><label>Nombre<input id="accountName" required maxlength="60" placeholder="Ej. Cuenta de ahorro"></label><div class="two"><label>Tipo<select id="accountType"><option>Banco</option><option>Ahorro</option><option>Efectivo</option><option>Otro</option></select></label><label>Moneda<select id="accountCurrency"><option value="NIO">NIO · Córdobas</option><option value="USD">USD · Dólares</option></select></label></div><label>Saldo inicial<input id="openingBalance" type="number" min="0" step="0.01" value="0"></label><button class="primary" type="submit">Agregar cuenta</button></form></div><div class="section-head"><h2>Cuentas registradas</h2></div><div id="allAccounts" class="account-list"></div></section>
+  <section id="settings" class="view"><div class="card form-card"><h2>Tipo de cambio</h2><p class="hint">Configura cuántos córdobas equivalen a 1 dólar. Se usa para mostrar totales equivalentes en C$. No se consulta Internet; así funciona sin conexión.</p><form id="rateForm"><label>1 USD equivale a (C$)<input id="exchangeRate" type="number" min="0.0001" step="0.0001" required></label><button class="primary" type="submit">Guardar tipo de cambio</button><p class="form-message" id="rateMessage" role="status"></p></form></div><div class="card form-card"><h2>Respaldo de información</h2><p class="hint">Guarda una copia JSON de tus cuentas, movimientos y configuración. Consérvala en un lugar seguro.</p><button class="primary" id="exportButton" type="button">Exportar respaldo</button><label class="file-label">Restaurar respaldo JSON<input id="importFile" type="file" accept="application/json,.json"></label><p class="form-message" id="backupMessage" role="status"></p></div><div class="card form-card"><h2>Acerca de esta versión</h2><p class="hint">Los datos se guardan en este dispositivo mediante IndexedDB. No se sincronizan automáticamente con otros dispositivos. Exporta respaldos regularmente.</p></div></section>
+</main>
+<footer>Gestión de Gastos e Ingresos · Datos guardados localmente</footer>
+<script src="app.js"></script>
+</body></html>
